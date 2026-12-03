@@ -49,7 +49,7 @@
 
   {#each $rangeRanked as player, i (player.id)}
     <div animate:flip={{ duration: 450 }}>
-      <PlayerRow {player} rank={i + 1} mode={$rankMode} {badges} {tierPool} onselect={(p) => (selected = p)} />
+      <PlayerRow {player} rank={i + 1} mode={$rankMode} {badges} {tierPool} {hasGames} onselect={(p) => (selected = p)} />
     </div>
   {/each}
 </div>

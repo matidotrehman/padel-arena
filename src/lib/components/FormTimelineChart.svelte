@@ -62,7 +62,7 @@
     </div>
 
     <!-- Filter Dropdown -->
-    <select class="input text-xs !py-1 !px-2 w-auto" bind:value={selectedPlayerId}>
+    <select class="input !text-[16px] !py-1 !px-2 w-auto" bind:value={selectedPlayerId}>
       <option value="all">All Players</option>
       {#each $players as p}
         <option value={p.id}>{p.name}</option>

@@ -88,7 +88,15 @@
     closeReset();
     flash('Reset to the 6 originals ✓');
   }
+
+  function onKeydown(e) {
+    if (e.key !== 'Escape') return;
+    if (confirmReset) closeReset();
+    else if (confirmImport) confirmImport = null;
+  }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="space-y-3">
   <!-- Live cloud sync status -->
@@ -137,8 +145,9 @@
 
   <!-- Import confirm -->
   {#if confirmImport}
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fade={{ easing: cubicOut }}>
-      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center">
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fade={{ easing: cubicOut }}
+         onclick={(e) => { if (e.target === e.currentTarget) confirmImport = null; }} role="presentation">
+      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center" role="dialog" aria-modal="true" tabindex="-1">
         <div class="flex justify-center" style="color:var(--color-hot);"><TriangleAlert size={30} strokeWidth={2} /></div>
         <h3 class="font-display font-bold">Overwrite local data?</h3>
         <p class="text-sm tx-muted">
@@ -155,12 +164,13 @@
 
   <!-- Reset confirm -->
   {#if confirmReset}
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fade={{ easing: cubicOut }}>
-      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center">
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fade={{ easing: cubicOut }}
+         onclick={(e) => { if (e.target === e.currentTarget) closeReset(); }} role="presentation">
+      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center" role="dialog" aria-modal="true" tabindex="-1">
         <div class="flex justify-center" style="color:var(--color-hot);"><RefreshCw size={30} strokeWidth={2} /></div>
         <h3 class="font-display font-bold">Reset everything?</h3>
         <p class="text-sm tx-muted">Wipes all matches and stats back to the 6 original players. Can't be undone.</p>
-        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="off"
+        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN" aria-label="PIN to confirm reset" autocomplete="off"
                bind:value={resetPin} onkeydown={(e) => e.key === 'Enter' && doReset()} />
         {#if resetPinError}<p class="text-sm" style="color:var(--color-hot);">{resetPinError}</p>{/if}
         <div class="grid grid-cols-2 gap-2">

@@ -123,7 +123,13 @@
     merged = false;
     picked = new Set();
   }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape' && showFinalize && !merged) showFinalize = false;
+  }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 {#if !$session}
   <!-- ===== SETUP ===== -->

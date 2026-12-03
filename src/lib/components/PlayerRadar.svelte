@@ -68,7 +68,7 @@
   <div class="grid grid-cols-2 gap-2">
     <div>
       <label class="label !mb-1 text-[11px]" for="radar-p1-select">Primary Player</label>
-      <select id="radar-p1-select" class="input text-xs !py-1.5" bind:value={player1Id}>
+      <select id="radar-p1-select" class="input !text-[16px] !py-1.5" bind:value={player1Id}>
         {#each $players as p}
           <option value={p.id} disabled={p.id === player2Id}>{p.name}</option>
         {/each}
@@ -76,7 +76,7 @@
     </div>
     <div>
       <label class="label !mb-1 text-[11px]" for="radar-p2-select">Compare (Optional)</label>
-      <select id="radar-p2-select" class="input text-xs !py-1.5" bind:value={player2Id}>
+      <select id="radar-p2-select" class="input !text-[16px] !py-1.5" bind:value={player2Id}>
         <option value="">None</option>
         {#each $players as p}
           <option value={p.id} disabled={p.id === player1Id}>{p.name}</option>

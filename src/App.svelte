@@ -10,7 +10,6 @@
   import MatchHistory from './lib/components/MatchHistory.svelte';
   import DataSync from './lib/components/DataSync.svelte';
   import PlayersManager from './lib/components/PlayersManager.svelte';
-  import StatCard from './lib/components/StatCard.svelte';
   import Sidebar from './lib/components/Sidebar.svelte';
   import RightPanel from './lib/components/RightPanel.svelte';
   import { initialTheme, applyTheme } from './lib/logic/theme.js';
@@ -105,10 +104,25 @@
       {#key active}
         <main class="tab-panel" data-tab={active} in:fly={{ y: 14, duration: 220 }}>
           {#if active === 'leaderboard'}
-            <div class="grid grid-cols-3 gap-2 mb-4">
-              <StatCard label="Games" value={totalGames} icon={Activity} />
-              <StatCard label="Points" value={totalPoints} icon={Zap} />
-              <StatCard label="Players" value={$players.length} icon={Users} />
+            <div class="flex items-stretch justify-between mb-4 py-2 rounded-[var(--radius-md)]"
+                 style="background:var(--surface-1);border:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow-card);">
+              <div class="flex-1 flex items-center justify-center gap-1.5 min-w-0">
+                <Activity size={13} strokeWidth={2.5} color="var(--accent-fg)" />
+                <span class="mono font-bold text-[15px] tx">{totalGames}</span>
+                <span class="text-[9px] uppercase tracking-[0.1em] tx-faint font-bold">games</span>
+              </div>
+              <span class="w-px my-0.5 shrink-0" style="background:var(--border);"></span>
+              <div class="flex-1 flex items-center justify-center gap-1.5 min-w-0">
+                <Zap size={13} strokeWidth={2.5} color="var(--accent-fg)" />
+                <span class="mono font-bold text-[15px] tx">{totalPoints}</span>
+                <span class="text-[9px] uppercase tracking-[0.1em] tx-faint font-bold">points</span>
+              </div>
+              <span class="w-px my-0.5 shrink-0" style="background:var(--border);"></span>
+              <div class="flex-1 flex items-center justify-center gap-1.5 min-w-0">
+                <Users size={13} strokeWidth={2.5} color="var(--accent-fg)" />
+                <span class="mono font-bold text-[15px] tx">{$players.length}</span>
+                <span class="text-[9px] uppercase tracking-[0.1em] tx-faint font-bold">players</span>
+              </div>
             </div>
             <LeaderboardTable />
           {:else if active === 'americano'}

@@ -2,9 +2,8 @@
 
 /* ---- Brand palette (theme-independent hues) ---- */
 @theme {
-  --color-court-950: #06060a;
-  --color-cyan: #00e5ff;
-  --color-volt: #ccff00;
+  --color-court-950: #140f0b;
+  --color-clay: #e8773d;
   --color-neon-green: #22c55e;
   --color-neon-lime: #34d399;
   --color-neon-yellow: #f5ff3d;
@@ -12,7 +11,7 @@
   --color-neon-violet: #a06bff;
   --color-hot: #ef4444;
   --color-ice: #56c8ff;
-  --color-gold: #ffd700;
+  --color-gold: #e3b34a;
   --color-positive: #22c55e;
 
   --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
@@ -21,66 +20,68 @@
 }
 
 /* ============================================================
-   THEME TOKENS — "Trackside": deep obsidian canvas, an electric-cyan
-   accent for navigation/actions, neon volt reserved for high-impact
-   stats/rank highlights, and warm gold reserved ONLY for rank-1 / hero
-   moments (see --accent-gold + .hero-shell below). Dark is the flagship
-   (Nike Training Club / Strava-style premium sports dashboard); light
-   keeps the same system with darkened accents for on-white contrast.
+   THEME TOKENS — "Clay Court": a warm terracotta/clay canvas (the
+   color of a real clay padel court) replaces the old electric-cyan
+   "Trackside" system. Terracotta is the primary accent (tabs/actions/
+   status), a cool ice-blue is the secondary stat accent, and warm gold
+   stays reserved ONLY for rank-1 / hero moments (see --accent-gold +
+   .hero-shell below). Dark is the flagship (warm near-black ink, not
+   cool navy); light keeps the same system with darkened accents for
+   on-white contrast.
    ============================================================ */
 :root,
 html.light {
-  --tx: #0b1220;
-  --tx-muted: #475569;
-  --tx-faint: #94a3b8;
-  --surface-1: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
+  --tx: #2b2621;
+  --tx-muted: #6b6052;
+  --tx-faint: #8a7f6e;
+  --surface-1: #fdfbf6;
+  --surface-2: #f1e9d8;
+  --border: #e4ddcf;
   --border-hi: transparent;
-  --input-bg: #ffffff;
-  --accent-fg: #0089a3; /* darkened electric cyan, readable on white */
-  --accent-bright: #00a6bf; /* vivid fill for active states/highlights */
+  --input-bg: #fdfbf6;
+  --accent-fg: #b5522e; /* darkened terracotta/clay, readable on white */
+  --accent-bright: #c96234; /* vivid fill for active states/highlights */
   --accent-on: #ffffff; /* text color placed on top of an accent-bright fill */
-  --accent-gold: #a6790a; /* reserved for rank-1 / hero moments only */
-  --accent-volt: #6b8e00; /* darkened neon volt, readable on white */
+  --accent-gold: #9c6f1e; /* reserved for rank-1 / hero moments only */
+  --accent-volt: #0a7ba6; /* darkened ice-blue, readable on white */
   --grad-a: var(--accent-fg);
   --grad-b: var(--accent-volt);
-  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.08);
+  --shadow-card: 0 1px 2px rgba(43, 38, 33, 0.08);
   --shadow-card-accent: 0 10px 24px -16px color-mix(in srgb, var(--accent-fg) 45%, transparent);
   --shadow-card-gold: 0 10px 26px -14px color-mix(in srgb, var(--accent-gold) 45%, transparent);
-  --scrim: rgba(11, 18, 32, 0.35);
+  --scrim: rgba(43, 38, 33, 0.35);
   --overlay-1: color-mix(in srgb, var(--tx) 4%, transparent);
   --overlay-2: color-mix(in srgb, var(--tx) 8%, transparent);
   --accent-adjust: saturate(1.2) brightness(0.85); /* darken bright accents on light */
-  --page-solid: #f8fafc;
+  --page-solid: #faf6ee;
   --page-glow: radial-gradient(120% 70% at 18% -12%, color-mix(in srgb, var(--accent-fg) 5%, transparent) 0%, transparent 60%);
   color-scheme: light;
 }
 
 html.dark {
-  --tx: #ffffff;
-  --tx-muted: #94a3b8;
-  --tx-faint: #64748b;
-  --surface-1: rgba(19, 27, 46, 0.72); /* semi-transparent navy, paired with backdrop-blur */
-  --surface-2: rgba(27, 37, 64, 0.82);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-hi: rgba(255, 255, 255, 0.16);
-  --input-bg: #10182a;
-  --accent-fg: #00e5ff; /* electric cyan: tabs, primary CTAs, status */
-  --accent-bright: #00e5ff;
-  --accent-on: #04141a; /* near-black navy text on top of the vivid cyan fill */
-  --accent-gold: #ffd700; /* reserved for rank-1 / hero moments only */
-  --accent-volt: #ccff00; /* neon volt: high-impact stats / rank highlights */
+  --tx: #f3ede4;
+  --tx-muted: #b9a994;
+  --tx-faint: #8a7c6b;
+  --surface-1: rgba(36, 29, 22, 0.72); /* semi-transparent warm ink, paired with backdrop-blur */
+  --surface-2: rgba(44, 36, 27, 0.82);
+  --border: rgba(255, 237, 220, 0.09);
+  --border-hi: rgba(255, 237, 220, 0.16);
+  --input-bg: #1c140d;
+  --accent-fg: #e8773d; /* clay terracotta: tabs, primary CTAs, status */
+  --accent-bright: #f08a52;
+  --accent-on: #1c0f08; /* near-black warm ink text on top of the vivid terracotta fill */
+  --accent-gold: #e3b34a; /* reserved for rank-1 / hero moments only */
+  --accent-volt: #56c8ff; /* ice-blue: secondary stat emphasis (avg pts/game) */
   --grad-a: var(--accent-fg);
   --grad-b: var(--accent-volt);
   --shadow-card: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
   --shadow-card-accent: 0 10px 30px -14px color-mix(in srgb, var(--accent-fg) 45%, transparent);
   --shadow-card-gold: 0 10px 30px -14px color-mix(in srgb, var(--accent-gold) 45%, transparent);
-  --scrim: rgba(3, 5, 10, 0.7);
+  --scrim: rgba(10, 6, 3, 0.7);
   --overlay-1: color-mix(in srgb, white 5%, transparent);
   --overlay-2: color-mix(in srgb, white 10%, transparent);
   --accent-adjust: none;
-  --page-solid: #090d16;
+  --page-solid: #140f0b;
   --page-glow: radial-gradient(120% 70% at 18% -12%, color-mix(in srgb, var(--accent-fg) 10%, transparent) 0%, transparent 60%);
   color-scheme: dark;
 }

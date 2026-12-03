@@ -110,6 +110,15 @@
     editPinError = '';
   }
 
+  // Escape closes whichever sheet is topmost.
+  function onKeydown(e) {
+    if (e.key !== 'Escape') return;
+    if (confirmDel) confirmDel = null;
+    else if (editTarget) closeEdit();
+    else if (showLogger) showLogger = false;
+    else if (sessionDetail) sessionDetail = null;
+  }
+
   function toggleEditWinner(id) {
     const set = new Set(editDraft.winnerIds);
     set.has(id) ? set.delete(id) : set.add(id);
@@ -142,6 +151,8 @@
     closeEdit();
   }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="space-y-3">
   <div class="card flex items-center gap-3">
@@ -341,9 +352,9 @@
           {#each editDraft.sets as set, i}
             <div class="flex items-center gap-2">
               <span class="text-xs tx-faint w-10">Set {i + 1}</span>
-              <input class="input mono text-center" type="number" min="0" placeholder="A" bind:value={set.a} />
+              <input class="input mono text-center" type="number" min="0" placeholder="A" aria-label="Set {i + 1} score, team A" bind:value={set.a} />
               <span class="tx-faint">—</span>
-              <input class="input mono text-center" type="number" min="0" placeholder="B" bind:value={set.b} />
+              <input class="input mono text-center" type="number" min="0" placeholder="B" aria-label="Set {i + 1} score, team B" bind:value={set.b} />
             </div>
           {/each}
         </div>
@@ -355,7 +366,7 @@
               <Avatar player={byId[e.id]} size={30} />
               <span class="flex-1 truncate font-medium tx">{name(e.id)}</span>
               <input class="input mono w-16 text-center py-1.5" type="number" min="0" placeholder="pts"
-                     bind:value={e.points} />
+                     aria-label="{name(e.id)} points" bind:value={e.points} />
               <button class="transition-transform duration-150 hover:scale-110 active:scale-90 {editDraft.winnerIds.includes(e.id) ? 'neon-text' : 'tx-faint opacity-30 grayscale'}"
                       style="transition-timing-function:var(--ease-spring);"
                       onclick={() => toggleEditWinner(e.id)} aria-label="Toggle winner">
@@ -374,7 +385,7 @@
       {/if}
 
       <div class="space-y-2 pt-1 border-t" style="border-color:var(--border);">
-        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN to save" autocomplete="off"
+        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN to save" aria-label="PIN to save changes" autocomplete="off"
                bind:value={editPin} onkeydown={(e) => e.key === 'Enter' && saveEdit()} />
         {#if editPinError}<p class="text-sm text-hot text-center">{editPinError}</p>{/if}
         <div class="grid grid-cols-2 gap-2">

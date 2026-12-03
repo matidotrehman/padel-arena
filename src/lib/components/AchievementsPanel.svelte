@@ -1,5 +1,5 @@
 <script>
-  import { Award, Sparkles, Lock } from '@lucide/svelte';
+  import { Award, CircleCheckBig, Lock } from '@lucide/svelte';
   import { players } from '../stores/store.js';
   import { filteredMatches } from '../stores/analytics.js';
   import { computePlayerAchievements, ACHIEVEMENTS } from '../logic/achievements.js';
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Player Selector -->
-    <select id="ach-player-select" class="input text-xs !py-1 !px-2 w-auto" bind:value={selectedPlayerId}>
+    <select id="ach-player-select" class="input !text-[16px] !py-1 !px-2 w-auto" bind:value={selectedPlayerId}>
       {#each $players as p}
         <option value={p.id}>{p.name}</option>
       {/each}
@@ -65,12 +65,12 @@
     <!-- Unlocked Achievements -->
     <div class="space-y-2">
       <h4 class="text-xs font-bold uppercase tracking-wider tx-faint flex items-center gap-1">
-        <Sparkles size={13} strokeWidth={2.25} /> Unlocked ({stats.unlocked.length})
+        <CircleCheckBig size={13} strokeWidth={2.25} /> Unlocked ({stats.unlocked.length})
       </h4>
 
       {#if !stats.unlocked.length}
         <div class="glass rounded-[var(--radius-md)] p-4 text-center tx-faint text-xs">
-          <div class="flex justify-center mb-2"><Sparkles size={24} strokeWidth={1.75} /></div>
+          <div class="flex justify-center mb-2"><Lock size={24} strokeWidth={1.75} /></div>
           <p class="italic">No achievements unlocked yet. Keep playing matches to earn badges!</p>
         </div>
       {:else}

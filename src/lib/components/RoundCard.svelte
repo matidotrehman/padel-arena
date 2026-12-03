@@ -56,7 +56,7 @@
         <div class="flex items-center gap-1.5"><Avatar player={p} size={26} /><span class="text-sm truncate">{p.name}</span></div>
       {/each}
       <input class="input mono text-center text-lg font-bold py-1.5 mt-1 {aWon ? 'accent-el' : ''}" type="number" min="0" inputmode="numeric"
-             placeholder="0" value={round.scoreA ?? ''} oninput={(e) => set('a', e.target.value)}
+             placeholder="0" aria-label="Round {round.round} score, team A" value={round.scoreA ?? ''} oninput={(e) => set('a', e.target.value)}
              style={aWon ? 'border-color:var(--accent-fg);color:var(--accent-fg);' : ''} />
     </div>
 
@@ -68,7 +68,7 @@
         <div class="flex items-center gap-1.5"><Avatar player={p} size={26} /><span class="text-sm truncate">{p.name}</span></div>
       {/each}
       <input class="input mono text-center text-lg font-bold py-1.5 mt-1 {bWon ? 'accent-el' : ''}" type="number" min="0" inputmode="numeric"
-             placeholder="0" value={round.scoreB ?? ''} oninput={(e) => set('b', e.target.value)}
+             placeholder="0" aria-label="Round {round.round} score, team B" value={round.scoreB ?? ''} oninput={(e) => set('b', e.target.value)}
              style={bWon ? 'border-color:var(--accent-fg);color:var(--accent-fg);' : ''} />
     </div>
   </div>

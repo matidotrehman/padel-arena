@@ -119,9 +119,9 @@
         {#each sets as set, i}
           <div class="flex items-center gap-2" in:fly={{ y: 8, duration: 150 }}>
             <span class="text-xs tx-faint w-10">Set {i + 1}</span>
-            <input class="input mono text-center" type="number" min="0" placeholder="A" bind:value={set.a} />
+            <input class="input mono text-center" type="number" min="0" placeholder="A" aria-label="Set {i + 1} score, team A" bind:value={set.a} />
             <span class="tx-faint">—</span>
-            <input class="input mono text-center" type="number" min="0" placeholder="B" bind:value={set.b} />
+            <input class="input mono text-center" type="number" min="0" placeholder="B" aria-label="Set {i + 1} score, team B" bind:value={set.b} />
             {#if sets.length > 1}
               <button class="tx-muted hover:text-hot px-2 transition-transform duration-150 hover:scale-110 active:scale-90"
                       style="transition-timing-function: var(--ease-spring);"
@@ -162,7 +162,7 @@
             {#if active}
               <div class="flex items-center gap-2" in:fade={{ duration: 150 }}>
                 <input class="input mono w-16 text-center py-1.5" type="number" min="0" placeholder="pts"
-                       bind:value={points[p.id]} />
+                       aria-label="{p.name} points" bind:value={points[p.id]} />
                 <button class="transition-transform duration-150 hover:scale-110 active:scale-90 {winners[p.id] ? 'neon-text' : 'tx-faint opacity-30 grayscale'}"
                         style="transition-timing-function: var(--ease-spring);"
                         onclick={() => (winners = { ...winners, [p.id]: !winners[p.id] })}

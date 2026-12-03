@@ -39,7 +39,13 @@
     return { title: 'The Challenger', icon: Target, tag: 'Rising Contender' };
   });
   const ArchetypeIcon = $derived(archetype.icon);
+
+  function onKeydown(e) {
+    if (e.key === 'Escape') onclose();
+  }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 backdrop-blur-sm"
      style="background:var(--scrim);"

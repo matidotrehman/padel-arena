@@ -49,7 +49,13 @@
     removePlayer(confirmDelete.id);
     closeDelete();
   }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape' && confirmDelete) closeDelete();
+  }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="space-y-3">
   <div class="card space-y-1">
@@ -58,7 +64,7 @@
   </div>
 
   <div class="flex gap-2">
-    <input class="input" placeholder="Add a player…" bind:value={newName}
+    <input class="input" placeholder="Add a player…" aria-label="New player name" bind:value={newName}
            onkeydown={(e) => e.key === 'Enter' && add()} />
     <button class="btn btn-primary px-5" onclick={add}>+</button>
   </div>
@@ -113,12 +119,13 @@
   </div>
 
   {#if confirmDelete}
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fly={{ y: 10, easing: cubicOut }}>
-      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center">
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style="background:var(--scrim);" transition:fly={{ y: 10, easing: cubicOut }}
+         onclick={(e) => { if (e.target === e.currentTarget) closeDelete(); }} role="presentation">
+      <div class="glass rounded-[var(--radius-lg)] p-5 w-full max-w-sm space-y-3 text-center" role="dialog" aria-modal="true" tabindex="-1">
         <div class="flex justify-center" style="color:var(--color-hot);"><Trash2 size={28} strokeWidth={2} /></div>
         <h3 class="font-display font-bold">Remove {confirmDelete.name}?</h3>
         <p class="text-sm tx-muted">Their lifetime stats will be deleted. Past matches stay in history.</p>
-        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="off"
+        <input class="input text-center" type="password" inputmode="numeric" placeholder="Enter PIN" aria-label="PIN to confirm removal" autocomplete="off"
                bind:value={deletePin} onkeydown={(e) => e.key === 'Enter' && doDelete()} />
         {#if deletePinError}<p class="text-sm" style="color:var(--color-hot);">{deletePinError}</p>{/if}
         <div class="grid grid-cols-2 gap-2">

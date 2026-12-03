@@ -3,7 +3,7 @@
   import { winRate, pointDiff, avgPoints } from '../logic/stats.js';
   import { computeTierBadge } from '../logic/badges.js';
 
-  let { player, rank, mode = 'points', badges = [], tierPool = [], onselect } = $props();
+  let { player, rank, mode = 'points', badges = [], tierPool = [], hasGames = true, onselect } = $props();
   const wr = $derived(winRate(player));
   const diff = $derived(pointDiff(player));
   const avg = $derived(avgPoints(player));
@@ -16,9 +16,9 @@
 
   const NUMBER_COLOR = { 1: 'var(--accent-gold)', 2: '#CBD5E1', 3: '#D97706' };
   const STRIPE_COLOR = { 1: 'var(--accent-gold)', 2: '#CBD5E1', 3: '#D97706' };
-  const numberColor = $derived(NUMBER_COLOR[rank] || 'var(--tx-faint)');
-  const stripe = $derived(STRIPE_COLOR[rank] || 'var(--border)');
-  const isTop = $derived(rank === 1);
+  const numberColor = $derived(hasGames ? NUMBER_COLOR[rank] || 'var(--tx-faint)' : 'var(--tx-faint)');
+  const stripe = $derived(hasGames ? STRIPE_COLOR[rank] || 'var(--border)' : 'var(--border)');
+  const isTop = $derived(hasGames && rank === 1);
 </script>
 
 <div class={isTop ? 'hero-shell hero-shell-gold' : ''}>
